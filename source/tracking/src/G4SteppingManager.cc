@@ -337,7 +337,9 @@ void G4SteppingManager::SetInitialStep(G4Track* valueTrack)
     fTrack->SetVertexPosition(fTrack->GetPosition());
     fTrack->SetVertexMomentumDirection(fTrack->GetMomentumDirection());
     fTrack->SetVertexKineticEnergy(fTrack->GetKineticEnergy());
-    fTrack->SetLogicalVolumeAtVertex(fTrack->GetVolume()->GetLogicalVolume());
+    if (fTrack->GetVolume() != nullptr) {
+      fTrack->SetLogicalVolumeAtVertex(fTrack->GetVolume()->GetLogicalVolume());
+    }
   }
 
   // Initial set up for attributes of 'G4SteppingManager'
